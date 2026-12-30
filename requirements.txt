@@ -1,0 +1,6 @@
+--extra-index-url https://pytorch.org
+torch>=2.2.0
+streamlit>=1.32.0
+sentence-transformers>=2.6.0
+pypdf>=4.0.0
+numpy>=1.26.0
