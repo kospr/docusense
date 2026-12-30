@@ -107,7 +107,7 @@ class SemanticSearchEngine:
             encoded_q = urllib.parse.quote(query)
             base_api = "https://" + "ru.wikipedia.org" + "/w/api.php"
             search_url = f"{base_api}?action=query&list=search&srsearch={encoded_q}&srlimit={max_results}&utf8=&format=json"
-            req = urllib.request.Request(search_url, headers={"User-Agent": "DocuSenseEduProject/1.0"})
+            req = urllib.request.Request(search_url, headers={"User-Agent": "DocuSenseEduProject/1.0 (https://github.com/kospr/docusense)"})
             with urllib.request.urlopen(req, timeout=8) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
 
@@ -117,7 +117,7 @@ class SemanticSearchEngine:
                 slug = urllib.parse.quote(title.replace(" ", "_"))
                 page_url = "https://" + "ru.wikipedia.org" + "/wiki/" + slug
                 extract_url = f"{base_api}?action=query&prop=extracts&exintro=1&explaintext=1&titles={urllib.parse.quote(title)}&format=json"
-                req_ext = urllib.request.Request(extract_url, headers={"User-Agent": "DocuSenseEduProject/1.0"})
+                req_ext = urllib.request.Request(extract_url, headers={"User-Agent": "DocuSenseEduProject/1.0 (https://github.com/kospr/docusense)"})
                 with urllib.request.urlopen(req_ext, timeout=8) as resp_ext:
                     ext_data = json.loads(resp_ext.read().decode("utf-8"))
                 pages_dict = ext_data.get("query", {}).get("pages", {})
